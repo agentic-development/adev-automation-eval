@@ -1,0 +1,22 @@
+# manifest.yaml -- adev-automation-eval
+
+project:
+  name: "adev-automation-eval"
+  description: "Python CSV processing pipeline for inbox automation"
+  type: cli
+
+modules:
+  - slug: processor
+    name: Processor
+    paths:
+      - processor/
+
+gates:
+  test: "python3 -m unittest discover -s tests -v"
+
+completion:
+  merge_policy: pr
+  protected_branches:
+    - main
+
+specialists: []

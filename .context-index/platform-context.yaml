@@ -1,0 +1,8 @@
+# Platform Context -- adev-automation-eval
+
+framework: none
+language: python
+runtime: python3.11+
+test_runner: unittest
+package_manager: none  # zero external dependencies
+deployment: standalone  # run directly with python3
