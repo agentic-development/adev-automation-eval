@@ -1,0 +1,36 @@
+date,amount,category,employee,description,department
+01/15/2026,$245.00,office_supplies,Alice Johnson,Printer paper and toner,Marketing
+2026-01-18,$1250.00,travel,Bob Smith,Flight to Chicago conference,Sales
+22-Jan-2026,$89.50,office_supplies,Carol Davis,Desk organizer,Engineering
+01/20/2026,$678.90,equipment,Alice Johnson,External monitor,Engineering
+2026-01-25,$45.00,meals,David Lee,Client lunch meeting,Sales
+01/28/2026,$2100.00,travel,Eve Martinez,Hotel for trade show (5 nights),Marketing
+02/01/2026,$156.75,office_supplies,Frank Wilson,Ergonomic keyboard,Engineering
+2026-02-03,$890.00,equipment,Grace Kim,Standing desk converter,Design
+05-Feb-2026,$32.50,meals,Henry Brown,Team breakfast,Engineering
+02/08/2026,$750.00,travel,Alice Johnson,Train tickets for client visit,Sales
+2026-02-10,$1450.00,equipment,Bob Smith,Laptop docking station and cables,Engineering
+02/12/2026,$67.80,office_supplies,Carol Davis,Whiteboard markers and erasers,Marketing
+15-Feb-2026,$520.00,travel,David Lee,Car rental for site visit,Sales
+02/18/2026,$95.00,meals,Eve Martinez,Department dinner,Marketing
+2026-02-20,$1800.00,equipment,Frank Wilson,Development server upgrade,Engineering
+02/22/2026,$310.50,office_supplies,Grace Kim,,Design
+25-Feb-2026,$625.00,travel,Henry Brown,Flight to NYC meeting,Sales
+02/28/2026,$42.00,meals,Alice Johnson,Working lunch with vendor,
+03/01/2026,$975.00,equipment,Bob Smith,4K webcam and ring light,Marketing
+2026-03-03,$128.00,office_supplies,Carol Davis,Filing cabinet,Engineering
+03/05/2026,$1650.00,travel,David Lee,International flight to London,Sales
+08-Mar-2026,$88.50,meals,Eve Martinez,Client dinner,Sales
+03/10/2026,$560.00,equipment,Frank Wilson,Mechanical keyboard,Engineering
+2026-03-12,$345.00,office_supplies,Grace Kim,Art supplies for mockups,Design
+03/15/2026,$1125.00,travel,Henry Brown,Conference registration and hotel,Marketing
+2026-03-18,$72.00,meals,Alice Johnson,Team pizza Friday,Engineering
+03/20/2026,$2350.00,equipment,Bob Smith,High-res display for design work,Design
+22-Mar-2026,$185.00,office_supplies,Carol Davis,Printer maintenance kit,
+03/25/2026,$780.00,travel,David Lee,Uber rides for client meetings,Sales
+2026-03-27,$55.00,meals,Eve Martinez,Coffee meeting with partner,Marketing
+03/28/2026,$920.00,equipment,Frank Wilson,SSD upgrade for build server,Engineering
+2026-03-29,$1350.00,travel,Grace Kim,Design conference registration,Design
+03/30/2026,$265.00,office_supplies,Henry Brown,Monitor arm and cable management,Engineering
+2026-03-31,$615.00,equipment,Alice Johnson,Noise-canceling headphones,Engineering
+03/31/2026,$48.50,meals,Bob Smith,Client coffee meeting,Sales

@@ -1,0 +1,43 @@
+date,amount,category,employee,description,department
+04/01/2026,$345.00,office_supplies,Alice Johnson,Standing desk mat,Engineering
+2026-04-02,$1875.00,travel,Bob Smith,Flight and hotel for partner summit,Sales
+03-Apr-2026,$92.00,meals,Carol Davis,Team lunch outing,Marketing
+04/05/2026,$720.00,equipment,David Lee,Wireless mouse and keyboard set,Engineering
+2026-04-07,$1560.00,travel,Eve Martinez,Conference in San Francisco,Marketing
+04/08/2026,$55.00,office_supplies,Frank Wilson,Sticky notes and highlighters,Engineering
+09-Apr-2026,$2800.00,equipment,Grace Kim,Drawing tablet for UI design,Design
+04/10/2026,$185.00,meals,Henry Brown,Client appreciation dinner,Sales
+2026-04-12,$640.00,travel,Alice Johnson,Train to Boston office,Sales
+04/14/2026,$1290.00,equipment,Bob Smith,Ultrawide monitor,Engineering
+15-Apr-2026,$78.00,office_supplies,Carol Davis,Binder clips and folders,Marketing
+04/16/2026,$950.00,travel,David Lee,Rental car for road show,Sales
+2026-04-18,$42.50,meals,Eve Martinez,Coffee with recruiter,
+04/20/2026,$1100.00,equipment,Frank Wilson,RAM upgrade for workstation,Engineering
+21-Apr-2026,$560.00,travel,Grace Kim,Design meetup registration,Design
+04/22/2026,$275.00,office_supplies,Henry Brown,,Engineering
+2026-04-24,$1750.00,equipment,Alice Johnson,Thunderbolt dock,Engineering
+04/25/2026,$88.00,meals,Bob Smith,Team building lunch,Sales
+26-Apr-2026,$2150.00,travel,Carol Davis,International flight to Berlin,Marketing
+04/28/2026,$125.00,office_supplies,David Lee,Cable management kit,Engineering
+2026-04-30,$680.00,equipment,Eve Martinez,Portable projector,Marketing
+05/01/2026,$1420.00,travel,Frank Wilson,AWS re:Invent early bird ticket,Engineering
+02-May-2026,$65.00,meals,Grace Kim,Design review lunch,Design
+05/03/2026,$890.00,equipment,Henry Brown,Mechanical keyboard and wrist rest,Engineering
+2026-05-05,$315.00,office_supplies,Alice Johnson,Whiteboard and mounting hardware,Engineering
+05/06/2026,$1680.00,travel,Bob Smith,Client visit in Dallas,Sales
+07-May-2026,$95.00,meals,Carol Davis,Vendor dinner meeting,Marketing
+05/08/2026,$2400.00,equipment,David Lee,Development laptop upgrade,Engineering
+2026-05-10,$540.00,travel,Eve Martinez,Workshop registration,Marketing
+05/12/2026,$155.00,office_supplies,Frank Wilson,Monitor calibration tool,Engineering
+13-May-2026,$730.00,equipment,Grace Kim,Color-accurate display,Design
+05/14/2026,$1950.00,travel,Henry Brown,Tech summit registration and hotel,Sales
+2026-05-16,$48.00,meals,Alice Johnson,Working breakfast meeting,Engineering
+05/18/2026,$1075.00,equipment,Bob Smith,NAS for team file sharing,Engineering
+19-May-2026,$210.00,office_supplies,Carol Davis,,Marketing
+05/20/2026,$825.00,travel,David Lee,Uber business rides (monthly),Sales
+2026-05-22,$110.00,meals,Eve Martinez,Department celebration dinner,Marketing
+05/24/2026,$1340.00,equipment,Frank Wilson,GPU for ML development,Engineering
+25-May-2026,$580.00,travel,Grace Kim,UX conference in Portland,Design
+05/26/2026,$68.00,office_supplies,Henry Brown,Label maker and supplies,Engineering
+2026-05-28,$1620.00,equipment,Alice Johnson,Ergonomic chair upgrade,Engineering
+05/30/2026,$72.00,meals,Bob Smith,Client breakfast meeting,Sales
