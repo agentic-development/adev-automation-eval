@@ -13,6 +13,7 @@ from processor.validator import validate_csv
 from processor.transformer import transform_rows
 from processor.reporter import generate_report, build_categories
 from processor.archiver import archive_file
+from processor.notifier import load_config, send_error_notification
 
 
 def process_file(filepath):
@@ -116,6 +117,9 @@ def main():
         print(f"Error: Cannot write to archive directory: {archive_dir}")
         sys.exit(1)
 
+    # Load configuration for optional email notifications
+    config = load_config()
+
     # Process each file
     processed = []
     failed = []
@@ -131,6 +135,7 @@ def main():
             failed.append(result)
             move_to_errors(filepath, result["reason"])
             print(f"  -> FAILED: {result['reason']}")
+            send_error_notification(result["filename"], result["reason"], config)
 
     # Print summary
     print()

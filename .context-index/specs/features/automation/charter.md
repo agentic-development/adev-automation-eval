@@ -36,6 +36,8 @@ Provide a CSV processing pipeline that automates inbox file handling: validate s
 | File Archiving | Timestamp-prefixed archival of processed files | must-have | implemented |
 | Pipeline Orchestration | End-to-end processing with error handling | must-have | implemented |
 
+| Email Notification | Send email alerts when files fail validation | should-have | specified |
+
 ## Quality Attributes
 
 | Attribute | Requirement |
