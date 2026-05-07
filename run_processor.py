@@ -9,18 +9,19 @@ import csv
 import sys
 from pathlib import Path
 
-from processor.validator import validate_csv
+from processor.validator import validate_csv, load_validation_rules
 from processor.transformer import transform_rows
 from processor.reporter import generate_report, build_categories
 from processor.archiver import archive_file
 from processor.notifier import load_config, send_error_notification
 
 
-def process_file(filepath):
+def process_file(filepath, validation_rules=None):
     """Process a single CSV file through all pipeline stages.
 
     Args:
         filepath: Path to the CSV file.
+        validation_rules: Optional validation rules from load_validation_rules().
 
     Returns:
         dict with 'status' ('processed' or 'failed') and details.
@@ -28,7 +29,7 @@ def process_file(filepath):
     filename = Path(filepath).name
 
     # Stage 1: Validate
-    result = validate_csv(str(filepath))
+    result = validate_csv(str(filepath), validation_rules=validation_rules)
     if not result["valid"]:
         return {
             "status": "failed",
@@ -117,8 +118,9 @@ def main():
         print(f"Error: Cannot write to archive directory: {archive_dir}")
         sys.exit(1)
 
-    # Load configuration for optional email notifications
+    # Load configuration for optional email notifications and validation rules
     config = load_config()
+    validation_rules = load_validation_rules(config)
 
     # Process each file
     processed = []
@@ -126,7 +128,7 @@ def main():
 
     for filepath in csv_files:
         print(f"Processing: {filepath.name}...")
-        result = process_file(filepath)
+        result = process_file(filepath, validation_rules=validation_rules)
 
         if result["status"] == "processed":
             processed.append(result)

@@ -37,6 +37,7 @@ Provide a CSV processing pipeline that automates inbox file handling: validate s
 | Pipeline Orchestration | End-to-end processing with error handling | must-have | implemented |
 
 | Email Notification | Send email alerts when files fail validation | should-have | specified |
+| Configurable Validation | Custom validation rules via config.json | should-have | specified |
 
 ## Quality Attributes
 
