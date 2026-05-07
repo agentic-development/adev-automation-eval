@@ -14,6 +14,7 @@ from processor.transformer import transform_rows
 from processor.reporter import generate_report, build_categories
 from processor.archiver import archive_file
 from processor.notifier import load_config, send_error_notification
+from processor.dedup import load_manifest, rebuild_manifest, check_duplicate, update_manifest
 
 
 def process_file(filepath, validation_rules=None):
@@ -122,17 +123,45 @@ def main():
     config = load_config()
     validation_rules = load_validation_rules(config)
 
+    # Load or rebuild duplicate detection manifest
+    dedup_enabled = config.get("duplicate_detection", True)
+    manifest = {}
+    if dedup_enabled:
+        manifest = load_manifest()
+        if not manifest:
+            manifest = rebuild_manifest()
+
+    # Track hashes seen in this batch for intra-batch dedup
+    batch_hashes = set()
+
     # Process each file
     processed = []
     failed = []
+    duplicates = []
 
     for filepath in csv_files:
         print(f"Processing: {filepath.name}...")
+
+        # Duplicate detection
+        if dedup_enabled:
+            is_dup, file_hash = check_duplicate(filepath, manifest)
+            if is_dup or file_hash in batch_hashes:
+                print(f"  -> DUPLICATE: skipped (content matches archived file)")
+                duplicates.append({"filename": filepath.name, "hash": file_hash})
+                move_to_errors(filepath, "Duplicate file (content hash matches archived file)")
+                continue
+            batch_hashes.add(file_hash)
+        else:
+            file_hash = None
+
         result = process_file(filepath, validation_rules=validation_rules)
 
         if result["status"] == "processed":
             processed.append(result)
             print(f"  -> {result['file_type']}: {result['rows']} rows, report: {result['report']}")
+            # Update manifest after successful archival
+            if dedup_enabled and file_hash:
+                update_manifest(filepath.name, file_hash, manifest)
         else:
             failed.append(result)
             move_to_errors(filepath, result["reason"])
@@ -146,7 +175,8 @@ def main():
     print("=" * 50)
     print(f"Files processed: {len(processed)}")
     print(f"Files failed:    {len(failed)}")
-    print(f"Total files:     {len(processed) + len(failed)}")
+    print(f"Files duplicate: {len(duplicates)}")
+    print(f"Total files:     {len(processed) + len(failed) + len(duplicates)}")
 
     if processed:
         print()
