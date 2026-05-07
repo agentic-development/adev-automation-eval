@@ -5,6 +5,7 @@ Scans the inbox/ directory for CSV files, processes each through four stages:
 validate -> transform -> report -> archive, and prints a processing summary.
 """
 
+import argparse
 import csv
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ from processor.reporter import generate_report, build_categories
 from processor.archiver import archive_file
 from processor.notifier import load_config, send_error_notification
 from processor.dedup import load_manifest, rebuild_manifest, check_duplicate, update_manifest
+from processor.watcher import Watcher, parse_interval
 
 
 def process_file(filepath, validation_rules=None):
@@ -85,14 +87,18 @@ def move_to_errors(filepath, reason):
     log_path.write_text(f"Validation failed: {reason}\n")
 
 
-def main():
-    """Main entry point for the CSV processing pipeline."""
+def run_once():
+    """Run the pipeline once, processing all CSV files in the inbox.
+
+    Returns:
+        dict with 'processed', 'failed', and 'duplicates' counts.
+    """
     inbox = Path("inbox")
 
     # Check inbox exists
     if not inbox.is_dir():
         print("Inbox directory not found")
-        sys.exit(1)
+        return {"processed": 0, "failed": 0, "duplicates": 0}
 
     # Scan for CSV files
     csv_files = sorted(inbox.glob("*.csv"))
@@ -105,7 +111,7 @@ def main():
 
     if not csv_files:
         print("No files to process")
-        sys.exit(0)
+        return {"processed": 0, "failed": 0, "duplicates": 0}
 
     # Ensure archive directory is writable
     archive_dir = Path("archive")
@@ -117,7 +123,7 @@ def main():
         test_file.unlink()
     except PermissionError:
         print(f"Error: Cannot write to archive directory: {archive_dir}")
-        sys.exit(1)
+        return {"processed": 0, "failed": 0, "duplicates": 0}
 
     # Load configuration for optional email notifications and validation rules
     config = load_config()
@@ -189,6 +195,43 @@ def main():
         print("Failed files:")
         for r in failed:
             print(f"  - {r['filename']}: {r['reason']}")
+
+    return {
+        "processed": len(processed),
+        "failed": len(failed),
+        "duplicates": len(duplicates),
+    }
+
+
+def main():
+    """Main entry point for the CSV processing pipeline."""
+    parser = argparse.ArgumentParser(description="CSV Processing Pipeline")
+    parser.add_argument(
+        "--watch", action="store_true",
+        help="Enter watching mode, polling inbox for new files"
+    )
+    parser.add_argument(
+        "--interval", type=str, default="30",
+        help="Polling interval in seconds for watch mode (default: 30, min: 5)"
+    )
+    args = parser.parse_args()
+
+    if args.watch:
+        try:
+            interval = parse_interval(args.interval)
+        except ValueError as e:
+            print(f"Error: {e}")
+            sys.exit(1)
+
+        watcher = Watcher(inbox="inbox", interval=interval, process_fn=run_once)
+        watcher.run()
+    else:
+        result = run_once()
+        if result["processed"] == 0 and result["failed"] == 0 and result["duplicates"] == 0:
+            # Check if inbox exists for backward-compatible exit behavior
+            inbox = Path("inbox")
+            if not inbox.is_dir():
+                sys.exit(1)
 
 
 if __name__ == "__main__":
