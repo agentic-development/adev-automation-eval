@@ -40,6 +40,7 @@ Provide a CSV processing pipeline that automates inbox file handling: validate s
 | Configurable Validation | Custom validation rules via config.json | should-have | specified |
 | Duplicate Detection | Detect and skip duplicate CSV files by content hash | should-have | specified |
 | Scheduled Watching | Poll inbox for new files on a configurable interval | should-have | specified |
+| Audit Trail | Log all pipeline events to JSONL audit log | should-have | specified |
 
 ## Quality Attributes
 

@@ -17,6 +17,7 @@ from processor.archiver import archive_file
 from processor.notifier import load_config, send_error_notification
 from processor.dedup import load_manifest, rebuild_manifest, check_duplicate, update_manifest
 from processor.watcher import Watcher, parse_interval
+from processor.audit import log_event
 
 
 def process_file(filepath, validation_rules=None):
@@ -111,7 +112,12 @@ def run_once():
 
     if not csv_files:
         print("No files to process")
+        log_event("run_start", {"files_found": 0})
+        log_event("run_end", {"processed": 0, "failed": 0, "duplicates": 0})
         return {"processed": 0, "failed": 0, "duplicates": 0}
+
+    # Log run start
+    log_event("run_start", {"files_found": len(csv_files)})
 
     # Ensure archive directory is writable
     archive_dir = Path("archive")
@@ -154,6 +160,7 @@ def run_once():
             if is_dup or file_hash in batch_hashes:
                 print(f"  -> DUPLICATE: skipped (content matches archived file)")
                 duplicates.append({"filename": filepath.name, "hash": file_hash})
+                log_event("duplicate", {"filename": filepath.name, "hash": file_hash})
                 move_to_errors(filepath, "Duplicate file (content hash matches archived file)")
                 continue
             batch_hashes.add(file_hash)
@@ -165,6 +172,11 @@ def run_once():
         if result["status"] == "processed":
             processed.append(result)
             print(f"  -> {result['file_type']}: {result['rows']} rows, report: {result['report']}")
+            log_event("processed", {
+                "filename": result["filename"],
+                "file_type": result["file_type"],
+                "rows": result["rows"],
+            })
             # Update manifest after successful archival
             if dedup_enabled and file_hash:
                 update_manifest(filepath.name, file_hash, manifest)
@@ -172,6 +184,10 @@ def run_once():
             failed.append(result)
             move_to_errors(filepath, result["reason"])
             print(f"  -> FAILED: {result['reason']}")
+            log_event("failed", {
+                "filename": result["filename"],
+                "reason": result["reason"],
+            })
             send_error_notification(result["filename"], result["reason"], config)
 
     # Print summary
@@ -195,6 +211,13 @@ def run_once():
         print("Failed files:")
         for r in failed:
             print(f"  - {r['filename']}: {r['reason']}")
+
+    # Log run completion
+    log_event("run_end", {
+        "processed": len(processed),
+        "failed": len(failed),
+        "duplicates": len(duplicates),
+    })
 
     return {
         "processed": len(processed),
